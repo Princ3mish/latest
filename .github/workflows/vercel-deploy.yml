@@ -24,14 +24,26 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build project
-        run: npm run build
-
-      - name: Deploy to Vercel
-        uses: amondnet/vercel-action@v25
+      - name: Pull Vercel Environment Information
+        uses: vercel/actions@v2
         with:
-          vercel-token: QjgCcmfNqDBDio2hprBMcRpC
-          vercel-org-id: team_lsgVoFh7EXKNEue8or2kAyof
-          vercel-project-id: prj_2rOdKgArVCXUk2sqe8O1XvCi37bk
-          vercel-args: '--prod'
-          working-directory: ./
+          command: pull
+          token: QjgCcmfNqDBDio2hprBMcRpC
+          project-id: prj_2rOdKgArVCXUk2sqe8O1XvCi37bk
+          org-id: team_lsgVoFh7EXKNEue8or2kAyof
+
+      - name: Build Project Artifacts
+        uses: vercel/actions@v2
+        with:
+          command: build
+          token: QjgCcmfNqDBDio2hprBMcRpC
+          project-id: prj_2rOdKgArVCXUk2sqe8O1XvCi37bk
+          org-id: team_lsgVoFh7EXKNEue8or2kAyof
+
+      - name: Deploy to Vercel (prebuilt)
+        uses: vercel/actions@v2
+        with:
+          command: deploy --prebuilt --prod
+          token: QjgCcmfNqDBDio2hprBMcRpC
+          project-id: prj_2rOdKgArVCXUk2sqe8O1XvCi37bk
+          org-id: team_lsgVoFh7EXKNEue8or2kAyof
